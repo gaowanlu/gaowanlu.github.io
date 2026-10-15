@@ -1625,8 +1625,8 @@ message ProtoCSMap3DNotifyChat{ string senderId=1; string message=2; }
             ws.binaryType = "arraybuffer";
 
             ws.onopen = () => { log("✓ WS 已连接"); setConn("online"); };
-            ws.onclose = () => { log("✗ WS 断开", e.code, e.reason, e.wasClean); setConn("offline"); };
-            ws.onerror = () => { log("✗ WS 错误", e.code, e.reason, e.wasClean); setConn("error"); };
+            ws.onclose = (e) => { log("✗ WS 断开", e.code, e.reason, e.wasClean); setConn("offline"); };
+            ws.onerror = (e) => { log("✗ WS 错误", e.code, e.reason, e.wasClean); setConn("error"); };
 
             ws.onmessage = ev => {
                 try {
