@@ -4,13 +4,16 @@
 <head>
     <meta charset="utf-8" />
     <title>AVANT — MAPSVR·3D 服务器权威客户端</title>
-    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+    <meta name="viewport"
+        content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
     <style>
         /* ============================================================
            AVANT MAPSVR·3D — 服务器权威客户端 (重新设计)
@@ -337,6 +340,7 @@
                 transform: translate(-50%, -50%) scale(1.9);
                 opacity: .35;
             }
+
             100% {
                 transform: translate(-50%, -50%) scale(1);
                 opacity: 1;
@@ -1105,7 +1109,9 @@
 
     <!-- HUD 图层 -->
     <div id="hud">
-        <div id="crosshair"><div class="dot"></div></div>
+        <div id="crosshair">
+            <div class="dot"></div>
+        </div>
 
         <!-- 签名仪表: 服务器权威漂移监控 -->
         <div id="authority">
@@ -1123,13 +1129,17 @@
             <div class="ro"><span id="cpSelfId">我的ID: --</span></div>
             <button id="toggleOthers" class="instrument-toggle">其他玩家 (0) ▾</button>
             <div id="othersWrap">
-                <div id="cpOthers"><div class="cp-empty">暂无其他玩家</div></div>
+                <div id="cpOthers">
+                    <div class="cp-empty">暂无其他玩家</div>
+                </div>
             </div>
         </div>
 
         <!-- 生命条 -->
         <div id="hpwrap">
-            <div id="hpbar"><div id="hpfill"></div></div>
+            <div id="hpbar">
+                <div id="hpfill"></div>
+            </div>
             <div id="hptext">HP 100 / 100</div>
         </div>
 
@@ -1161,7 +1171,9 @@
 
     <!-- 移动端触控层 (仅触屏设备显示) -->
     <div id="touchctl">
-        <div id="joyBase"><div id="joyKnob"></div></div>
+        <div id="joyBase">
+            <div id="joyKnob"></div>
+        </div>
         <button id="btnFire">FIRE</button>
         <button id="btnJump">JUMP</button>
         <button id="btnCrouch">CROUCH</button>
@@ -1611,9 +1623,11 @@ message ProtoCSMap3DNotifyChat{ string senderId=1; string message=2; }
             setConn("connecting");
             ws = new WebSocket(document.getElementById("wsUrl").value);
             ws.binaryType = "arraybuffer";
+
             ws.onopen = () => { log("✓ WS 已连接"); setConn("online"); };
-            ws.onclose = () => { log("✗ WS 断开"); setConn("offline"); };
-            ws.onerror = () => { log("✗ WS 错误"); setConn("error"); };
+            ws.onclose = () => { log("✗ WS 断开", e.code, e.reason, e.wasClean); setConn("offline"); };
+            ws.onerror = () => { log("✗ WS 错误", e.code, e.reason, e.wasClean); setConn("error"); };
+
             ws.onmessage = ev => {
                 try {
                     const msg = ProtoPackage.decode(new Uint8Array(ev.data));
